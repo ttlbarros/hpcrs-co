@@ -80,7 +80,11 @@ For a single offset, with prefix `<append>` (multi-offset runs use `<append>_off
 
 ## Example dataset
 
-The synthetic dataset of the last example of Barros et al. (2022) (2D model with a curved reflector, S/N = 20, 179 shots, 90 offsets) and its velocity model are available on Mendeley Data *(DOI to be added)*. [`examples/geom2022_offset270.cfg`](examples/geom2022_offset270.cfg) processes the offset of 270 m.
+The synthetic dataset of the last example of Barros et al. (2022) (2D model with a curved reflector, S/N = 20, 179 shots, 90 offsets) and its velocity model are available on Mendeley Data:
+
+- Barros, Tiago (2026), “Dataset for running hpcrs-co: synthetic common-offset CRS example”, Mendeley Data, V1, [doi: 10.17632/x4v37wvbtf.1](https://doi.org/10.17632/x4v37wvbtf.1)
+
+The dataset also contains reference results for five CMPs, obtained with `hpcrs-co` and with the original MATLAB/MEX implementation. [`examples/geom2022_offset270.cfg`](examples/geom2022_offset270.cfg) processes the offset of 270 m.
 
 ## Tests and validation
 
