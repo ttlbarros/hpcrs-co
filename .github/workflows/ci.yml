@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        openmp: [1, 0]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build (OPENMP=${{ matrix.openmp }})
+        run: make OPENMP=${{ matrix.openmp }}
+
+      - name: Tests
+        env:
+          OMP_NUM_THREADS: 2
+        run: make OPENMP=${{ matrix.openmp }} test

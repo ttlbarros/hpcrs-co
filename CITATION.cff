@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "hpcrs-co: high-performance common-offset common-reflection-surface attribute estimation and stacking"
+type: software
+authors:
+  - family-names: Barros
+    given-names: Tiago
+    orcid: "https://orcid.org/0000-0001-9665-2238"
+    affiliation: "Universidade Federal do Rio Grande do Norte"
+    email: tbarros@dca.ufrn.br
+version: v0.1.0
+date-released: 2026-12-08
+repository-code: "https://github.com/ttlbarros/hpcrs-co"
+license: MIT
+abstract: >-
+  C/OpenMP code that estimates, for every sample of a common-offset section of
+  2D prestack seismic data, the five parameters of the common-offset
+  common-reflection-surface (CO-CRS) traveltime by maximising the semblance with
+  a differential-evolution search. It outputs the CO-CRS stacked section, the
+  coherence, the parameters and the emergence angles at the source and at the
+  receiver, used to enhance noisy data and to pick locally coherent events for
+  slope tomography.
+keywords:
+  - common reflection surface
+  - CRS
+  - common offset
+  - seismic stacking
+  - differential evolution
+  - stereotomography
+  - OpenMP
+references:
+  - type: article
+    authors:
+      - family-names: Barros
+        given-names: Tiago
+      - family-names: Lopes
+        given-names: Renato
+      - family-names: Chauris
+        given-names: Hervé
+    title: "Towards a more robust input for stereotomography"
+    journal: "Geophysical Prospecting"
+    volume: 70
+    issue: 3
+    start: 502
+    end: 524
+    year: 2022
+    doi: 10.1111/1365-2478.13181

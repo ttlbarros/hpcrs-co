@@ -1,0 +1,14 @@
+# build
+*.o
+/hpcrs_co
+/tests/test_kernel
+
+# test outputs
+/tests/out/
+
+# results of runs
+*.mat
+*.co.su
+
+# large data (available on Mendeley Data)
+data_synthetic_sn20.su
