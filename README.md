@@ -1,6 +1,6 @@
 # hpcrs-co
 
-[![CI](https://github.com/ttlbarros/hpcrs-co/actions/workflows/ci.yml/badge.svg)](https://github.com/ttlbarros/hpcrs-co/actions/workflows/ci.yml)
+[![CI](https://github.com/ttlbarros/hpcrs-co/actions/workflows/ci.yml/badge.svg)](https://github.com/ttlbarros/hpcrs-co/actions/workflows/ci.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24980307.svg)](https://doi.org/10.5281/zenodo.24980307)
 
 **High-performance common-offset common-reflection-surface (CO-CRS) attribute estimation and stacking, in C with OpenMP.**
 
@@ -97,7 +97,22 @@ We thank Rafael Krummenauer and Rafael Ferrari for their contributions to the or
 
 ## Citation
 
-If you use `hpcrs-co`, please cite the software (see [`CITATION.cff`](CITATION.cff)) and:
+If you use `hpcrs-co`, please cite the archived software:
+
+```bibtex
+@software{barros_hpcrs_co,
+  author    = {Barros, Tiago},
+  title     = {hpcrs-co: high-performance common-offset common-reflection-surface attribute estimation and stacking},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24980307},
+  url       = {https://doi.org/10.5281/zenodo.24980307}
+}
+```
+
+This DOI always resolves to the latest version; each release also has its own DOI on Zenodo (v0.1.0: [10.5281/zenodo.24980308](https://doi.org/10.5281/zenodo.24980308)).
+
+Please also cite:
 
 - T. Barros, R. Lopes, H. Chauris (2022). Towards a more robust input for stereotomography. *Geophysical Prospecting* 70(3), 502–524. https://doi.org/10.1111/1365-2478.13181
 - T. Barros (2018). *Contributions to the initialization of seismic slope tomography*. PhD thesis, Unicamp. https://doi.org/10.47749/T/UNICAMP.2018.993689

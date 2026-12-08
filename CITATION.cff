@@ -10,6 +10,7 @@ authors:
     email: tbarros@dca.ufrn.br
 version: v0.1.0
 date-released: 2026-12-08
+doi: 10.5281/zenodo.24980307
 repository-code: "https://github.com/ttlbarros/hpcrs-co"
 license: MIT
 abstract: >-
