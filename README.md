@@ -4,7 +4,7 @@
 
 **High-performance common-offset common-reflection-surface (CO-CRS) attribute estimation and stacking, in C with OpenMP.**
 
-`hpcrs-co` estimates, for every sample of a common-offset (CO) section of 2D prestack seismic data, the five parameters of the CO-CRS traveltime approximation by maximising the semblance over a midpoint and offset aperture. It returns the CO-CRS stacked section, the coherence, the parameters and the emergence angles at the source and at the receiver. These attributes can be used to enhance noisy CO sections and to pick locally coherent events for slope tomography ([stereotomography](https://github.com/ttlbarros/hpstomo)), as in Barros et al. (2022).
+`hpcrs-co` estimates, for every sample of a common-offset (CO) section of 2D prestack seismic data, the five parameters of the CO-CRS traveltime approximation by maximising the semblance over a midpoint and offset aperture. It returns the CO-CRS stacked section, the coherence, the parameters and the emergence angles at the source and at the receiver. The method and its differential-evolution search are described in Barros et al. (2016, 2019). These attributes can be used to enhance noisy CO sections and to pick locally coherent events for slope tomography ([stereotomography](https://github.com/ttlbarros/hpstomo)), as in Barros et al. (2022), and the CO-CRS operator with globally estimated attributes has also been used for prestack data regularization (Souza et al., 2019, 2025).
 
 ## Method
 
@@ -116,10 +116,21 @@ If you use `hpcrs-co`, please cite the archived software:
 
 This DOI always resolves to the latest version; each release also has its own DOI on Zenodo (v0.1.0: [10.5281/zenodo.24980308](https://doi.org/10.5281/zenodo.24980308)).
 
-Please also cite:
+Please also cite the article that describes the method implemented here:
 
-- T. Barros, R. Lopes, H. Chauris (2022). Towards a more robust input for stereotomography. *Geophysical Prospecting* 70(3), 502–524. https://doi.org/10.1111/1365-2478.13181
+- T. Barros, R. Lopes, R. Krummenauer, H. Chauris (2019). Common-offset common-reflection-surface attributes estimation with differential evolution. *Geophysical Prospecting* 67(8). https://doi.org/10.1111/1365-2478.12827
+
+If you use the example dataset, please cite:
+
+- T. Barros (2026). Dataset for running hpcrs-co: synthetic common-offset CRS example. Mendeley Data, V1. https://doi.org/10.17632/x4v37wvbtf.1
+
+### Related publications
+
+- T. Barros, R. Krummenauer, R. Lopes, H. Chauris (2016). Pre-stack Data Recovery through Common Offset CRS Stack with Differential Evolution. *78th EAGE Conference and Exhibition 2016*. https://doi.org/10.3997/2214-4609.201601322
 - T. Barros (2018). *Contributions to the initialization of seismic slope tomography*. PhD thesis, Unicamp. https://doi.org/10.47749/T/UNICAMP.2018.993689
+- T. Souza, T. Barros, R. Lopes (2019). Application of the CO-CRS method for seismic data regularization. *16th International Congress of the Brazilian Geophysical Society*, Rio de Janeiro.
+- T. Barros, R. Lopes, H. Chauris (2022). Towards a more robust input for stereotomography. *Geophysical Prospecting* 70(3), 502–524. https://doi.org/10.1111/1365-2478.13181
+- T. Souza, T. Barros, R. Lopes (2025). Regularization with differential evolution-based common-offset common-reflection surface: a case study for field onshore seismic data. *Geophysical Prospecting* 73(5), 1411–1430. https://doi.org/10.1111/1365-2478.70007
 
 ## Contributing
 

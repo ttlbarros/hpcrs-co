@@ -46,3 +46,70 @@ references:
     end: 524
     year: 2022
     doi: 10.1111/1365-2478.13181
+  - type: article
+    authors:
+      - family-names: Barros
+        given-names: Tiago
+      - family-names: Lopes
+        given-names: Renato
+      - family-names: Krummenauer
+        given-names: Rafael
+      - family-names: Chauris
+        given-names: Hervé
+    title: "Common-offset common-reflection-surface attributes estimation with differential evolution"
+    journal: "Geophysical Prospecting"
+    volume: 67
+    issue: 8
+    year: 2019
+    doi: 10.1111/1365-2478.12827
+  - type: conference-paper
+    authors:
+      - family-names: Barros
+        given-names: Tiago
+      - family-names: Krummenauer
+        given-names: Rafael
+      - family-names: Lopes
+        given-names: Renato
+      - family-names: Chauris
+        given-names: Hervé
+    title: "Pre-stack Data Recovery through Common Offset CRS Stack with Differential Evolution"
+    collection-title: "78th EAGE Conference and Exhibition 2016"
+    year: 2016
+    doi: 10.3997/2214-4609.201601322
+  - type: conference-paper
+    authors:
+      - family-names: Souza
+        given-names: Tainá
+      - family-names: Barros
+        given-names: Tiago
+      - family-names: Lopes
+        given-names: Renato
+    title: "Application of the CO-CRS method for seismic data regularization"
+    collection-title: "16th International Congress of the Brazilian Geophysical Society"
+    year: 2019
+  - type: article
+    authors:
+      - family-names: Souza
+        given-names: Tainá
+      - family-names: Barros
+        given-names: Tiago
+      - family-names: Lopes
+        given-names: Renato
+    title: "Regularization with differential evolution-based common-offset common-reflection surface: a case study for field onshore seismic data"
+    journal: "Geophysical Prospecting"
+    volume: 73
+    issue: 5
+    start: 1411
+    end: 1430
+    year: 2025
+    doi: 10.1111/1365-2478.70007
+  - type: dataset
+    authors:
+      - family-names: Barros
+        given-names: Tiago
+    title: "Dataset for running hpcrs-co: synthetic common-offset CRS example"
+    publisher:
+      name: "Mendeley Data"
+    version: V1
+    year: 2026
+    doi: 10.17632/x4v37wvbtf.1
