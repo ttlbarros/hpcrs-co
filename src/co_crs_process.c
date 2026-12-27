@@ -191,22 +191,22 @@ static int write_mat_outputs(const char *mat_path, const CoResult *r,
     return 0;
 }
 
-static int write_su_outputs(const char *prefix, const CoResult *r)
+static int write_su_outputs(const char *prefix, const CoResult *r, SUByteOrder order)
 {
     char path[700];
     int rc = 0;
 
     snprintf(path, sizeof(path), "%s.data.co.su", prefix);
-    rc |= su_write(path, r->dataCO, r->n_samples, r->n_cmp, r->headers_out);
+    rc |= su_write(path, r->dataCO, r->n_samples, r->n_cmp, r->headers_out, order);
 
     snprintf(path, sizeof(path), "%s.coher.co.su", prefix);
-    rc |= su_write(path, r->coherCO, r->n_samples, r->n_cmp, r->headers_out);
+    rc |= su_write(path, r->coherCO, r->n_samples, r->n_cmp, r->headers_out, order);
 
     snprintf(path, sizeof(path), "%s.betas.co.su", prefix);
-    rc |= su_write(path, r->betas, r->n_samples, r->n_cmp, r->headers_out);
+    rc |= su_write(path, r->betas, r->n_samples, r->n_cmp, r->headers_out, order);
 
     snprintf(path, sizeof(path), "%s.betag.co.su", prefix);
-    rc |= su_write(path, r->betag, r->n_samples, r->n_cmp, r->headers_out);
+    rc |= su_write(path, r->betag, r->n_samples, r->n_cmp, r->headers_out, order);
 
     return rc;
 }
@@ -237,7 +237,7 @@ int co_crs_multipar(const Config *cfg)
            cfg->filename, offset_min, offset_max);
 
     SUDataset ds;
-    if (su_read(cfg->filename, "offset", offset_min, offset_max, &ds) != 0) return -1;
+    if (su_read(cfg->filename, cfg->input_endian, "offset", offset_min, offset_max, &ds) != 0) return -1;
     if (ds.n_traces == 0) {
         fprintf(stderr, "[ERROR] No traces found in the requested offset window.\n");
         su_dataset_free(&ds);
@@ -276,7 +276,7 @@ int co_crs_multipar(const Config *cfg)
     char mat_path[700];
     snprintf(mat_path, sizeof(mat_path), "%s.mat", cfg->append);
     write_mat_outputs(mat_path, &res, /*include_offset0=*/0, offset_0);
-    write_su_outputs(cfg->append, &res);
+    write_su_outputs(cfg->append, &res, ds.byte_order);
 
     printf("[INFO] Processing complete. Files saved with prefix '%s'.\n", cfg->append);
 
@@ -351,7 +351,7 @@ int process_single_offset(double offset_0, const SUDataset *full, const Config *
     char mat_path[760];
     snprintf(mat_path, sizeof(mat_path), "%s.mat", prefix);
     write_mat_outputs(mat_path, &res, /*include_offset0=*/1, offset_0);
-    write_su_outputs(prefix, &res);
+    write_su_outputs(prefix, &res, full->byte_order);
 
     co_result_free(&res);
     free(sub_data); free(sub_headers); free(cdp_i); free(headers_out);
@@ -367,7 +367,7 @@ int co_crs_multi_offsets(const Config *cfg)
     printf("[INFO] Reading full volume from '%s'...\n", cfg->filename);
 
     SUDataset full;
-    if (su_read(cfg->filename, NULL, 0.0, 0.0, &full) != 0) return -1;
+    if (su_read(cfg->filename, cfg->input_endian, NULL, 0.0, 0.0, &full) != 0) return -1;
     if (full.n_traces == 0) {
         fprintf(stderr, "[ERROR] File '%s' contains no traces.\n", cfg->filename);
         su_dataset_free(&full);
