@@ -13,12 +13,9 @@
  *     processing pipelines.
  *
  * PORTABILITY NOTE:
- *   SU headers and samples are read and written directly with fread()/
- *   fwrite(). This requires
- *     (1) no padding in SUHeader  -> "#pragma pack(1)", checked at start-up;
- *     (2) little-endian SU files on a little-endian host (x86, x86_64, ARM64).
- *   Big-endian SU files must be converted first (e.g. with Seismic Unix
- *   "suswapbytes").
+ *   Seismic Unix headers are packed to 240 bytes. The reader detects the
+ *   file byte order and converts header words and IEEE 32-bit samples to
+ *   native order; SU outputs use the input byte order.
  *============================================================================*/
 
 #ifndef CO_CRS_H
@@ -32,63 +29,30 @@ extern "C" {
 #endif
 
 /*------------------------------------------------------------------------
- * SU / SEGY trace header (240 bytes, 85 packed items, 69 named fields)
- *
- * Layout (little-endian):
- *    7 x int32    tracl..cdpt
- *    4 x int16    trid..duse
- *    8 x int32    offset..gwdep
- *    2 x int16    scalel, scalco
- *    4 x int32    sx..gy
- *   12 x int16    counit..muts
- *    2 x int16    mute, ns
- *   10 x int16    dt..stas
- *   12 x int16    stae..day
- *    4 x float32  hour..timbas
- *    2 x float32  trwf, grnors
- *    1 x int32    ntr
- *    1 x int16    mark
- *   20 bytes      reserved ("pad"), passed through unchanged
- *   15 x int16    unassigned ("unass"), passed through unchanged
- *
- * Total: 28+8+32+4+16+24+4+20+24+16+8+4+2+20+30 = 240 bytes.
+ * Standard Seismic Unix trace header (CWP segy.h, default SU layout).
+ * Integer and floating-point words are contiguous within each group.
  *----------------------------------------------------------------------*/
 #pragma pack(push, 1)
 typedef struct {
-    /* 7 int32 */
     int32_t tracl, tracr, fldr, tracf, ep, cdp, cdpt;
-    /* 4 int16 */
-    int16_t trid, nva, nhs, duse;
-    /* 8 int32 */
+    int16_t trid, nvs, nhs, duse;
     int32_t offset, gelev, selev, sdepth, gdel, sdel, swdep, gwdep;
-    /* 2 int16 */
     int16_t scalel, scalco;
-    /* 4 int32 */
     int32_t sx, sy, gx, gy;
-    /* 12 int16 */
-    int16_t counit, wevel, swevel, sut, gut, sstat, gstat, tstat, laga, lagb, delrt, muts;
-    /* 2 int16 */
-    int16_t mute, ns;
-    /* 10 int16 */
-    int16_t dt, gain, igc, igi, corr, sfs, sfe, slen, styp, stas;
-    /* 12 int16 */
+    int16_t counit, wevel, swevel, sut, gut, sstat, gstat, tstat, laga, lagb, delrt, muts, mute;
+    uint16_t ns, dt;
+    int16_t gain, igc, igi, corr, sfs, sfe, slen, styp, stas;
     int16_t stae, tatyp, afilf, afils, nofilf, nofils, lcf, hcf, lcs, hcs, year, day;
-    /* 4 float32 */
-    float hour, minute, sec, timbas;
-    /* 2 float32 */
-    float trwf, grnors;
-    /* 1 int32 */
+    int16_t hour, minute, sec, timbas, trwf, grnors, grnofr, grnlof, gaps, otrav;
+    float d1, f1, d2, f2, ungpow, unscale;
     int32_t ntr;
-    /* 1 int16 */
-    int16_t mark;
-    /* intermediate padding, 20 raw bytes, passed through untouched */
-    char pad[20];
-    /* 15 unassigned int16 slots, passed through untouched */
-    int16_t unass[15];
+    int16_t mark, shortpad, unass[14];
 } SUHeader;
 #pragma pack(pop)
 
 #define SU_HEADER_SIZE 240
+
+typedef enum { SU_AUTO, SU_LITTLE, SU_BIG } SUByteOrder;
 
 /* Compile-time-ish sanity check helper (called once at startup, see su_io.c) */
 void su_check_header_size(void);
@@ -103,6 +67,7 @@ typedef struct {
     SUHeader *headers;  /* size n_traces */
     int n_samples;
     int n_traces;
+    SUByteOrder byte_order;
 } SUDataset;
 
 void su_dataset_free(SUDataset *ds);
@@ -111,6 +76,7 @@ void su_dataset_free(SUDataset *ds);
  * Run configuration (see config_parser.c and the .cfg files in examples/).
  *----------------------------------------------------------------------*/
 typedef struct {
+    SUByteOrder input_endian; /* SU_AUTO ordinarily, or an explicit override */
     char   filename[512];   /* input .su file */
     char   append[512];     /* output filename prefix */
 
@@ -154,13 +120,13 @@ void config_print(const Config *cfg);           /* verbose dump, English */
 /* Read an SU file, optionally keeping only the traces whose header word
  * hw_name ("offset" or "cdp") lies in [min_val, max_val]. Pass
  * hw_name = NULL to read every trace. */
-int su_read(const char *filename, const char *hw_name,
+int su_read(const char *filename, SUByteOrder order, const char *hw_name,
             double min_val, double max_val, SUDataset *out);
 
 /* Write ntraces traces of nt samples each, one output header per trace
  * (headers[k] is copied and its 'ns' field is set to nt). */
 int su_write(const char *filename, const double *data, int nt, int ntraces,
-             const SUHeader *headers);
+             const SUHeader *headers, SUByteOrder order);
 
 /*------------------------------------------------------------------------
  * CO geometry (geometry.c)

@@ -112,6 +112,15 @@ int config_load(const char *path, Config *cfg)
         if (strcmp(key, "filename") == 0) {
             snprintf(cfg->filename, sizeof(cfg->filename), "%s", value);
             seen.filename = 1;
+        } else if (strcmp(key, "input_endian") == 0) {
+            if (strcmp(value, "auto") == 0) cfg->input_endian = SU_AUTO;
+            else if (strcmp(value, "little") == 0) cfg->input_endian = SU_LITTLE;
+            else if (strcmp(value, "big") == 0) cfg->input_endian = SU_BIG;
+            else {
+                fprintf(stderr, "[ERROR] input_endian must be auto, little or big (line %d).\n", lineno);
+                fclose(f);
+                return -1;
+            }
         } else if (strcmp(key, "append") == 0) {
             snprintf(cfg->append, sizeof(cfg->append), "%s", value);
             seen.append = 1;

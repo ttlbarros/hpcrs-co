@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Read fixed-length SU data in either byte order and keep the input order in
+  all SU outputs. Use `input_endian` when the file layout is ambiguous.
+
 ## 0.1.0 (2026-12-08)
 
 First public version: C implementation, with OpenMP, of the original MATLAB/MEX

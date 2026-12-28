@@ -45,6 +45,7 @@ test: $(TARGET) tests/test_kernel
 	mkdir -p tests/out
 	./$(TARGET) tests/data/test_cmp74.cfg > tests/out/test_cmp74.log
 	python3 tests/compare_reference.py tests/out/test_cmp74 tests/data/reference_cmp74_mex.txt
+	python3 tests/test_su_endian.py
 
 clean:
 	rm -f $(OBJS) $(TARGET) tests/test_kernel

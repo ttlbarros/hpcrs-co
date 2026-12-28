@@ -53,7 +53,8 @@ All parameters are read from a plain-text configuration file (`key = value`, `#`
 
 | Key | Meaning | Units |
 |---|---|---|
-| `filename` | input SU file (little-endian) | |
+| `filename` | input SU file (little- or big-endian, 32-bit IEEE float samples) | |
+| `input_endian` | optional: `auto` (default), `little` or `big` | |
 | `append` | prefix of the output files | |
 | `offset_0` | central offset; several comma-separated values run the multi-offset pipeline | m |
 | `ap_xm` | midpoint aperture | m |
@@ -64,6 +65,8 @@ All parameters are read from a plain-text configuration file (`key = value`, `#`
 | `K1Lim` … `K5Lim` | search ranges `min, max` of $K_1$, $K_2$ (s/m) and $K_3$, $K_4$, $K_5$ (s/m²) | |
 | `Np`, `CR`, `F`, `iter_max` | population size, crossover rate, mutation factor and number of generations of the differential evolution | |
 | `seed` | random seed; `0` takes it from the clock, any other value gives reproducible results | |
+
+The reader checks the first trace's sample count against the file size. If both byte orders fit (for example, 257 samples, stored as `01 01`), set `input_endian` explicitly. Traces must have the same sample count throughout. SU outputs retain the input byte order, including in multi-offset runs.
 
 The header words used are `sx`, `gx`, `sy`, `gy`, `scalco`, `offset`, `cdp`, `ns` and `dt`.
 
@@ -91,7 +94,8 @@ The dataset also contains reference results for five CMPs, obtained with `hpcrs-
 `make test` runs:
 
 1. `tests/test_kernel.c`, on a synthetic CO gather: the semblance against an independent reference implementation (difference below 1e-12), the semblance at the true parameters (> 0.98), the recovery of the event by the search (emergence angles within 0.5°), and identical results with different numbers of threads;
-2. a regression test on a subset of the 2022 dataset (`tests/data`, created by `tools/make_test_subset.py`), offset 270 m, CMP 74, compared with the original MATLAB/MEX implementation (`tests/compare_reference.py`).
+2. a regression test on a subset of the 2022 dataset (`tests/data`, created by `tools/make_test_subset.py`), offset 270 m, CMP 74, compared with the original MATLAB/MEX implementation (`tests/compare_reference.py`);
+3. a byte-order regression that converts the input gather to big-endian and compares all four SU output files, headers and samples, with the little-endian run.
 
 This code is an evolution and continuation of the original MATLAB/MEX code developed during the author's PhD (Unicamp, 2014; Barros, 2018). On the 2022 dataset (offset 270 m, five CMPs), the coherence function is identical to the original one to round-off (maximum difference 2e-16 over 20 000 random parameter sets), and the differences between the two searches (mean coherence difference 0.0008; median angle difference 0.01°) are of the same size as between two runs of the same code with different seeds. The two implementations differ only in the random generator, in the choice of the mutation indices and in the update of the population (the original updates the whole population once per generation; this code replaces each member as soon as a better trial is found).
 
