@@ -37,10 +37,11 @@ src/%.o: src/%.c src/co_crs.h
 tests/test_kernel: tests/test_kernel.c $(LIB_OBJS) src/co_crs.h
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ tests/test_kernel.c $(LIB_OBJS) $(LDLIBS)
 
-# 1) kernel test on synthetic data (no input files needed)
+# 1) DE configuration boundaries and kernel test on synthetic data
 # 2) regression test on a subset of the 2022 dataset, compared with the
 #    original MATLAB/MEX implementation
 test: $(TARGET) tests/test_kernel
+	python3 tests/test_de_config.py
 	./tests/test_kernel
 	mkdir -p tests/out
 	./$(TARGET) tests/data/test_cmp74.cfg > tests/out/test_cmp74.log

@@ -19,6 +19,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#include <errno.h>
+#include <limits.h>
 #include "co_crs.h"
 
 /* Strip a trailing '#' comment (if any), then trim leading/trailing
@@ -66,6 +68,20 @@ static int parse_double_list(const char *value, double *out, int max_count)
         tok = strtok(NULL, ",");
     }
     return count;
+}
+
+/* DE population/generation counts must be whole numbers representable by
+ * the int indices used in the optimizer. Unlike atoi(), do not silently
+ * truncate a fractional count or treat a malformed value as zero. */
+static int parse_count(const char *text, int minimum, int *out)
+{
+    char *end;
+    errno = 0;
+    long value = strtol(text, &end, 10);
+    if (end == text || *end != '\0' || errno == ERANGE ||
+        value < minimum || value > INT_MAX) return -1;
+    *out = (int)value;
+    return 0;
 }
 
 /* Field-presence tracking, purely to warn the user about anything they
@@ -143,13 +159,23 @@ int config_load(const char *path, Config *cfg)
         } else if (strcmp(key, "K5Lim") == 0) {
             parse_double_list(value, cfg->K5Lim, 2); seen.K5 = 1;
         } else if (strcmp(key, "Np") == 0) {
-            cfg->Np = atoi(value); seen.Np = 1;
+            if (parse_count(value, 1, &cfg->Np) != 0) {
+                fprintf(stderr, "[ERROR] config: 'Np' must be a positive integer (line %d).\n", lineno);
+                fclose(f);
+                return -1;
+            }
+            seen.Np = 1;
         } else if (strcmp(key, "CR") == 0) {
             cfg->CR = atof(value); seen.CR = 1;
         } else if (strcmp(key, "F") == 0) {
             cfg->F = atof(value); seen.F = 1;
         } else if (strcmp(key, "iter_max") == 0) {
-            cfg->iter_max = atoi(value); seen.iter_max = 1;
+            if (parse_count(value, 0, &cfg->iter_max) != 0) {
+                fprintf(stderr, "[ERROR] config: 'iter_max' must be a nonnegative integer (line %d).\n", lineno);
+                fclose(f);
+                return -1;
+            }
+            seen.iter_max = 1;
         } else if (strcmp(key, "seed") == 0) {
             cfg->seed = (unsigned int)strtoul(value, NULL, 10);
         } else {
@@ -184,6 +210,13 @@ int config_load(const char *path, Config *cfg)
 
     if (cfg->n_offsets < 1) {
         fprintf(stderr, "[ERROR] config: 'offset_0' must list at least one value.\n");
+        ok = 0;
+    }
+
+    /* DE/rand/1 needs three distinct donors, all different from the
+     * current individual. A zero-generation run never selects donors. */
+    if (seen.Np && seen.iter_max && cfg->iter_max > 0 && cfg->Np < 4) {
+        fprintf(stderr, "[ERROR] config: 'Np' must be at least 4 when iter_max is positive.\n");
         ok = 0;
     }
 

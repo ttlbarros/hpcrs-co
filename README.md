@@ -62,7 +62,7 @@ All parameters are read from a plain-text configuration file (`key = value`, `#`
 | `L` | half length of the coherence window | samples |
 | `vs`, `vg` | near-surface velocities at source and receiver | m/s |
 | `K1Lim` … `K5Lim` | search ranges `min, max` of $K_1$, $K_2$ (s/m) and $K_3$, $K_4$, $K_5$ (s/m²) | |
-| `Np`, `CR`, `F`, `iter_max` | population size, crossover rate, mutation factor and number of generations of the differential evolution | |
+| `Np`, `CR`, `F`, `iter_max` | population size, crossover rate, mutation factor and number of generations of differential evolution. `Np ≥ 4` when `iter_max > 0`; for an initial-population-only run (`iter_max = 0`), `Np ≥ 1` | |
 | `seed` | random seed; `0` takes it from the clock, any other value gives reproducible results | |
 
 The header words used are `sx`, `gx`, `sy`, `gy`, `scalco`, `offset`, `cdp`, `ns` and `dt`.
