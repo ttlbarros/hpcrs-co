@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Reject invalid differential-evolution population and generation counts before
+  reading data. Mutating populations need at least four members; an
+  initial-population-only search still supports smaller populations.
+
 ## 0.1.0 (2026-12-08)
 
 First public version: C implementation, with OpenMP, of the original MATLAB/MEX
